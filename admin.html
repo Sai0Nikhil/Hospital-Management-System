@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
+</head>
+<body onload="loadAdmin()">
+  <div class="card">
+    <h2>Admin Dashboard</h2>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <div class="card">
+    <h3>Overview</h3>
+    <ul>
+      <li>Total Doctors: <span id="totalDoctors">0</span></li>
+      <li>Pending Doctors: <span id="pendingDoctors">0</span></li>
+      <li>Total Patients: <span id="totalPatients">0</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Pending Doctor Approvals</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Username</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="pendingDoctorTable"></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>All Users</h3>
+    <label>
+      Filter by role:
+      <select id="adminUserFilter" onchange="renderAllUsersTable()">
+        <option value="all">All</option>
+        <option value="doctor">Doctors</option>
+        <option value="patient">Patients</option>
+        <option value="medical">Medical Staff</option>
+      </select>
+    </label>
+    <br /><br />
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Username</th>
+          <th>Role</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="allUsersTable"></tbody>
+    </table>
+  </div>
+</body>
+</html>

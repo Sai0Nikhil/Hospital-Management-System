@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Healthcare Portal - Login / Signup</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
+</head>
+<body onload="showLogin()">
+  <div class="card" style="max-width: 450px; margin: 40px auto;">
+    <h2>Healthcare Portal</h2>
+
+    <div style="display:flex; gap:10px; margin:15px 0;">
+      <button type="button" onclick="showLogin()">Login</button>
+      <button type="button" onclick="showSignup()">Sign Up</button>
+      <button type="button" onclick="toggleDarkMode()" style="margin-left:auto;">
+        Dark Mode
+      </button>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="loginBox">
+      <h3>Login</h3>
+      <label>
+        Username
+        <input type="text" id="loginUsername" placeholder="Enter username" />
+      </label>
+      <br /><br />
+      <label>
+        Password
+        <input type="password" id="loginPassword" placeholder="Enter password" />
+      </label>
+      <br /><br />
+      <label>
+        Role
+        <select id="loginRole">
+          <option value="patient">Patient</option>
+          <option value="doctor">Doctor</option>
+          <option value="medical">Medical Staff</option>
+          <option value="admin">Admin</option>
+        </select>
+      </label>
+      <br /><br />
+      <button type="button" onclick="login()">Login</button>
+    </div>
+
+    <!-- SIGNUP -->
+    <div id="signupBox" style="display:none;">
+      <h3>Sign Up</h3>
+      <label>
+        Full Name
+        <input type="text" id="signupName" placeholder="Enter full name" />
+      </label>
+      <br /><br />
+      <label>
+        Username
+        <input type="text" id="signupUsername" placeholder="Choose a username" />
+      </label>
+      <br /><br />
+      <label>
+        Password
+        <input type="password" id="signupPassword" placeholder="Create a password" />
+      </label>
+      <br /><br />
+      <label>
+        Role
+        <select id="signupRole">
+          <option value="">Select role</option>
+          <option value="patient">Patient</option>
+          <option value="doctor">Doctor</option>
+          <option value="medical">Medical Staff</option>
+        </select>
+      </label>
+      <br /><br />
+      <button type="button" onclick="signup()">Create Account</button>
+    </div>
+  </div>
+</body>
+</html>

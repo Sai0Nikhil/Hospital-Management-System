@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Doctor Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
+</head>
+<body onload="loadDoctor()">
+  <div class="card">
+    <h2 id="doctorWelcome">Doctor Dashboard</h2>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <div class="card">
+    <h3>My Appointments</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Patient</th>
+          <th>Age</th>
+          <th>Problem</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="doctorAppointmentsTable"></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Write Prescription</h3>
+    <label>
+      Appointment ID
+      <input type="text" id="prescApptId" placeholder="Click Write on an appointment" readonly />
+    </label>
+    <br /><br />
+    <!-- optional separate fee input (JS uses prompt on approve) -->
+    <label>
+      Consultation Fee (₹)
+      <input type="number" id="consultationFeeInput" placeholder="Fee is asked when approving" disabled />
+    </label>
+    <br /><br />
+    <label>
+      Prescription Details
+      <textarea id="prescText" rows="4" placeholder="Medicines, dosage, instructions"></textarea>
+    </label>
+    <br /><br />
+    <button type="button" onclick="savePrescription()">Save & Send</button>
+  </div>
+</body>
+</html>

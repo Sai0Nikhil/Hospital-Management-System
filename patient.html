@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Patient Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
+</head>
+<body onload="loadPatient()">
+  <div class="card">
+    <h2 id="patientWelcome">Patient Dashboard</h2>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <!-- 1. Available doctors -->
+  <div class="card">
+    <h3>Available Doctors</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Doctor Name</th>
+          <th>Username</th>
+          <th>Status</th>
+          <th>Select</th>
+        </tr>
+      </thead>
+      <tbody id="doctorListTable"></tbody>
+    </table>
+  </div>
+
+  <!-- 2. Problem / age form + VOICE -->
+  <div class="card">
+    <h3>Book Appointment</h3>
+    <label>
+      Selected Doctor Username
+      <input type="text" id="selectedDoctorUsername" placeholder="Click Select on a doctor" readonly />
+    </label>
+    <br /><br />
+    <label>
+      Your Age
+      <input type="number" id="patientAge" placeholder="Enter your age" />
+    </label>
+    <br /><br />
+    <label>
+      Problem / Symptoms
+      <textarea id="patientProblem" rows="3" placeholder="Describe your problem"></textarea>
+    </label>
+    <br /><br />
+    <button type="button" onclick="startProblemVoice()">🎙 Speak Problem</button>
+    <span id="voiceStatus" style="margin-left:10px; font-size:14px; color:#666;"></span>
+    <br /><br />
+    <label>
+      Additional Notes
+      <textarea id="patientNotes" rows="2" placeholder="Any additional info (optional)"></textarea>
+    </label>
+    <br /><br />
+    <button type="button" onclick="submitAppointmentForm()">Send Request</button>
+  </div>
+
+  <!-- 3. My appointments -->
+  <div class="card">
+    <h3>My Appointments</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Doctor</th>
+          <th>Age</th>
+          <th>Problem</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="patientAppointmentsTable"></tbody>
+    </table>
+  </div>
+
+  <!-- 4. My prescriptions -->
+  <div class="card">
+    <h3>My Prescriptions</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Doctor</th>
+          <th>Prescription</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody id="patientPrescriptionsTable"></tbody>
+    </table>
+  </div>
+
+  <!-- 5. My bills -->
+  <div class="card">
+    <h3>My Bills</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Doctor</th>
+          <th>Consultation (₹)</th>
+          <th>Medicines (₹)</th>
+          <th>Total (₹)</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="patientBillsTable"></tbody>
+    </table>
+  </div>
+</body>
+</html>
